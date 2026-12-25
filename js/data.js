@@ -12,6 +12,26 @@ window.TOKO_DATA = {
     { username: 'pembeli_bug', password: 'abiputra123', tipe: 'eksperimen', nama: 'Pembeli Bug' }
   ],
 
+  // Ongkos kirim per kota tujuan.
+  kota: [
+    { kode: 'jakarta', nama: 'Jakarta', ongkir: 10000 },
+    { kode: 'bandung', nama: 'Bandung', ongkir: 15000 },
+    { kode: 'yogyakarta', nama: 'Yogyakarta', ongkir: 18000 },
+    { kode: 'surabaya', nama: 'Surabaya', ongkir: 20000 },
+    { kode: 'medan', nama: 'Medan', ongkir: 25000 },
+    { kode: 'makassar', nama: 'Makassar', ongkir: 30000 }
+  ],
+
+  // Kode diskon latihan. Diskon dihitung dari subtotal (sebelum ongkir).
+  diskon: [
+    { kode: 'HEMAT10', persen: 10, minimalBelanja: 100000 }
+  ],
+
+  metodePembayaran: [
+    { kode: 'transfer', nama: 'Transfer bank' },
+    { kode: 'cod', nama: 'Bayar di tempat (COD)' }
+  ],
+
   produk: [
     {
       id: 1,

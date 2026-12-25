@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Toko Abiputra</title>
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-checkout">
+  <header class="site-header" id="site-header" data-testid="site-header">
+    <div class="container header-inner">
+      <a href="katalog.html" class="brand" id="brand" data-testid="brand">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span class="brand-name">Toko Abiputra</span>
+      </a>
+      <nav class="main-nav" id="main-nav" data-testid="main-nav" aria-label="Menu utama">
+        <a href="katalog.html" id="nav-catalog" data-testid="nav-catalog" class="nav-link">Katalog</a>
+        <a href="keranjang.html" id="nav-cart" data-testid="nav-cart" class="nav-link">
+          Keranjang <span id="cart-badge" data-testid="cart-badge" class="badge" hidden>0</span>
+        </a>
+      </nav>
+      <div class="user-area" id="user-area" data-testid="user-area">
+        <span id="user-info" data-testid="user-info" class="user-info">Halo, <strong id="user-name" data-testid="user-name"></strong></span>
+        <button type="button" id="reset-button" data-testid="reset-button" class="btn btn-ghost btn-small">Reset</button>
+        <button type="button" id="logout-button" data-testid="logout-button" class="btn btn-outline btn-small">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main" id="main-content">
+    <div id="app-message" data-testid="app-message" class="alert alert-success" role="status" hidden></div>
+
+    <a href="keranjang.html" id="back-to-cart" data-testid="back-to-cart" class="back-link">← Kembali ke keranjang</a>
+
+    <div class="page-head">
+      <h1 id="page-title" data-testid="page-title">Checkout</h1>
+    </div>
+
+    <div class="checkout-layout">
+      <form class="card" id="checkout-form" data-testid="checkout-form" novalidate>
+        <div id="checkout-error" data-testid="checkout-error" class="alert alert-error" role="alert" hidden></div>
+
+        <h2>Data pengiriman</h2>
+
+        <div class="field">
+          <label for="checkout-name">Nama penerima</label>
+          <input type="text" id="checkout-name" data-testid="checkout-name" name="nama" autocomplete="name">
+          <p class="field-error" id="checkout-name-error" data-testid="checkout-name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="checkout-phone">Nomor HP</label>
+          <input type="tel" id="checkout-phone" data-testid="checkout-phone" name="telepon" inputmode="numeric"
+                 autocomplete="tel" placeholder="contoh: 081234567890">
+          <p class="field-error" id="checkout-phone-error" data-testid="checkout-phone-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="checkout-address">Alamat lengkap</label>
+          <textarea id="checkout-address" data-testid="checkout-address" name="alamat" rows="3"
+                    autocomplete="street-address" placeholder="Nama jalan, nomor rumah, RT/RW"></textarea>
+          <p class="field-error" id="checkout-address-error" data-testid="checkout-address-error" hidden></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="checkout-city">Kota</label>
+            <select id="checkout-city" data-testid="checkout-city" name="kota">
+              <option value="">Pilih kota</option>
+              <option value="jakarta">Jakarta (ongkir Rp10.000)</option>
+              <option value="bandung">Bandung (ongkir Rp15.000)</option>
+              <option value="yogyakarta">Yogyakarta (ongkir Rp18.000)</option>
+              <option value="surabaya">Surabaya (ongkir Rp20.000)</option>
+              <option value="medan">Medan (ongkir Rp25.000)</option>
+              <option value="makassar">Makassar (ongkir Rp30.000)</option>
+            </select>
+            <p class="field-error" id="checkout-city-error" data-testid="checkout-city-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="checkout-postal">Kode pos</label>
+            <input type="text" id="checkout-postal" data-testid="checkout-postal" name="kode-pos" inputmode="numeric"
+                   autocomplete="postal-code" placeholder="5 angka">
+            <p class="field-error" id="checkout-postal-error" data-testid="checkout-postal-error" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="field payment-options" id="payment-options" data-testid="payment-options">
+          <legend>Metode pembayaran</legend>
+          <label class="radio-option" for="payment-transfer">
+            <input type="radio" id="payment-transfer" data-testid="payment-transfer" name="pembayaran" value="transfer">
+            <span>Transfer bank</span>
+          </label>
+          <label class="radio-option" for="payment-cod">
+            <input type="radio" id="payment-cod" data-testid="payment-cod" name="pembayaran" value="cod">
+            <span>Bayar di tempat (COD)</span>
+          </label>
+          <p class="field-error" id="payment-error" data-testid="payment-error" hidden></p>
+          <p class="muted small">Ini toko latihan. Tidak ada pembayaran sungguhan.</p>
+        </fieldset>
+      </form>
+
+      <aside class="card checkout-summary" id="checkout-summary" data-testid="checkout-summary">
+        <h2>Ringkasan pesanan</h2>
+        <ul class="summary-items" id="summary-items" data-testid="summary-items"></ul>
+
+        <form class="discount-form" id="discount-form" data-testid="discount-form" novalidate>
+          <label for="discount-code">Kode diskon</label>
+          <div class="discount-row">
+            <input type="text" id="discount-code" data-testid="discount-code" name="kode-diskon" autocomplete="off">
+            <button type="submit" id="discount-apply" data-testid="discount-apply" class="btn btn-outline btn-small">Pakai</button>
+            <button type="button" id="discount-remove" data-testid="discount-remove" class="btn btn-ghost btn-small" hidden>Batal</button>
+          </div>
+          <p class="discount-hint muted small">Kode latihan: <code>HEMAT10</code></p>
+          <p class="field-success" id="discount-message" data-testid="discount-message" role="status" hidden></p>
+          <p class="field-error" id="discount-error" data-testid="discount-error" role="alert" hidden></p>
+        </form>
+
+        <dl class="summary-list">
+          <div class="summary-row">
+            <dt>Subtotal</dt>
+            <dd id="summary-subtotal" data-testid="summary-subtotal">Rp0</dd>
+          </div>
+          <div class="summary-row summary-discount" id="summary-discount-row" data-testid="summary-discount-row" hidden>
+            <dt>Diskon</dt>
+            <dd id="summary-discount" data-testid="summary-discount">-Rp0</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Ongkos kirim</dt>
+            <dd id="summary-shipping" data-testid="summary-shipping">Pilih kota dulu</dd>
+          </div>
+          <div class="summary-row summary-total">
+            <dt>Total</dt>
+            <dd id="summary-total" data-testid="summary-total">Rp0</dd>
+          </div>
+        </dl>
+
+        <button type="submit" form="checkout-form" id="place-order-button" data-testid="place-order-button" class="btn btn-primary btn-block">Buat pesanan</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" data-testid="site-footer">
+    <div class="container">Aplikasi latihan · Ruang QA</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

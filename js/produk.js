@@ -31,6 +31,7 @@
     tombol.id = idBaru;
     tombol.setAttribute('data-testid', idBaru);
     tombol.textContent = sudahAda ? 'Hapus dari keranjang' : 'Tambah ke keranjang';
+    tombol.setAttribute('aria-label', tombol.textContent + ': ' + p.nama);
     tombol.className = 'btn ' + (sudahAda ? 'btn-outline' : 'btn-primary');
   }
 

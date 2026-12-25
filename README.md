@@ -29,8 +29,16 @@ Password semua akun: `abiputra123`
 | Katalog produk | `katalog.html` |
 | Detail produk | `produk.html?id=1` sampai `produk.html?id=8` |
 | Keranjang | `keranjang.html` |
+| Checkout | `checkout.html` |
+| Pesanan berhasil | `pesanan-berhasil.html` |
 
-Checkout, pendaftaran member, dan halaman latihan (alert, iframe, dll.) menyusul.
+Pendaftaran member dan halaman latihan (alert, iframe, dll.) menyusul.
+
+## Aturan checkout
+
+- Ongkos kirim tergantung kota tujuan (Jakarta Rp10.000 sampai Makassar Rp30.000).
+- Kode diskon latihan `HEMAT10`: potongan 10% dari subtotal, berlaku untuk subtotal minimal Rp100.000. Ongkir tidak ikut didiskon.
+- Semua field pengiriman wajib diisi. Nomor HP diawali `08` dan berisi 10–13 angka, kode pos 5 angka.
 
 ## Tips untuk automation
 

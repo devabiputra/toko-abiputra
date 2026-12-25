@@ -26,9 +26,12 @@
   function aturTombol(tombol, id) {
     var sudahAda = Toko.isInCart(id);
     var idBaru = (sudahAda ? 'remove-from-cart-' : 'add-to-cart-') + id;
+    var nama = Toko.findProduct(id).nama;
     tombol.id = idBaru;
     tombol.setAttribute('data-testid', idBaru);
     tombol.textContent = sudahAda ? 'Hapus' : 'Tambah ke keranjang';
+    // Nama aksesibel memuat nama produk, supaya setiap tombol bisa dibedakan.
+    tombol.setAttribute('aria-label', (sudahAda ? 'Hapus dari keranjang: ' : 'Tambah ke keranjang: ') + nama);
     tombol.className = 'btn btn-small ' + (sudahAda ? 'btn-outline' : 'btn-primary');
   }
 
@@ -38,6 +41,7 @@
     kartu.id = 'product-card-' + p.id;
     kartu.setAttribute('data-testid', 'product-card-' + p.id);
     kartu.setAttribute('data-product-id', p.id);
+    kartu.setAttribute('aria-labelledby', 'product-name-' + p.id);
     kartu.innerHTML =
       '<a href="produk.html?id=' + p.id + '" class="product-image-link" id="product-image-link-' + p.id + '" data-testid="product-image-link-' + p.id + '">' +
         '<img src="' + p.gambar + '" alt="' + p.nama + '" id="product-image-' + p.id + '" data-testid="product-image-' + p.id + '">' +

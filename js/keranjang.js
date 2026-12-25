@@ -42,7 +42,7 @@
         '</div>' +
       '</td>' +
       '<td class="cart-subtotal" id="cart-item-subtotal-' + id + '" data-testid="cart-item-subtotal-' + id + '">' + Toko.formatRupiah(p.harga * item.qty) + '</td>' +
-      '<td><button type="button" class="btn btn-link-danger" data-aksi="hapus" id="remove-item-' + id + '" data-testid="remove-item-' + id + '">Hapus</button></td>';
+      '<td><button type="button" class="btn btn-link-danger" data-aksi="hapus" id="remove-item-' + id + '" data-testid="remove-item-' + id + '" aria-label="Hapus ' + p.nama + '">Hapus</button></td>';
     return baris;
   }
 
@@ -108,6 +108,14 @@
     }
     Toko.setQty(id, qty);
   });
+
+  document.getElementById('checkout-button').addEventListener('click', function () {
+    location.href = 'checkout.html';
+  });
+
+  if (new URLSearchParams(location.search).get('alasan') === 'keranjang-kosong') {
+    tampilkanPesan('Keranjangmu kosong, belum bisa checkout.');
+  }
 
   Toko.onCartChange(tampilkan);
   tampilkan();

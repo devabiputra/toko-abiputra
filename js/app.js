@@ -138,6 +138,65 @@
     document.addEventListener('toko:keranjang-berubah', fungsi);
   }
 
+  /* ---------- Checkout ---------- */
+
+  function cariDariDaftar(daftar, kode) {
+    for (var i = 0; i < daftar.length; i++) {
+      if (daftar[i].kode === kode) return daftar[i];
+    }
+    return null;
+  }
+
+  function cariKota(kode) {
+    return cariDariDaftar(DATA.kota, kode);
+  }
+
+  function cariMetodePembayaran(kode) {
+    return cariDariDaftar(DATA.metodePembayaran, kode);
+  }
+
+  // Hasil: { berhasil, kode, potongan, pesan }
+  function cekKodeDiskon(kodeMasukan, subtotal) {
+    var kode = String(kodeMasukan || '').trim().toUpperCase();
+    if (kode === '') {
+      return { berhasil: false, pesan: 'Masukkan kode diskon dulu.' };
+    }
+    var diskon = cariDariDaftar(DATA.diskon, kode);
+    if (!diskon) {
+      return { berhasil: false, pesan: 'Kode diskon tidak berlaku.' };
+    }
+    if (subtotal < diskon.minimalBelanja) {
+      return {
+        berhasil: false,
+        pesan: 'Minimal belanja ' + formatRupiah(diskon.minimalBelanja) + ' untuk memakai kode ini.'
+      };
+    }
+    var potongan = Math.floor(subtotal * diskon.persen / 100);
+    return {
+      berhasil: true,
+      kode: diskon.kode,
+      potongan: potongan,
+      pesan: 'Kode ' + diskon.kode + ' berhasil dipakai. Kamu hemat ' + formatRupiah(potongan) + '.'
+    };
+  }
+
+  function kunciPesanan() {
+    var sesi = getSession();
+    return 'toko_abiputra_pesanan_' + (sesi ? sesi.username : 'tamu');
+  }
+
+  function saveLastOrder(pesanan) {
+    simpanJSON(kunciPesanan(), pesanan);
+  }
+
+  function getLastOrder() {
+    return bacaJSON(kunciPesanan(), null);
+  }
+
+  function buatNomorPesanan() {
+    return 'TA-' + String(Math.floor(100000 + Math.random() * 900000));
+  }
+
   /* ---------- Pesan ---------- */
 
   var timerPesan = null;
@@ -206,6 +265,12 @@
     cartCount: cartCount,
     cartTotal: cartTotal,
     onCartChange: onCartChange,
+    findCity: cariKota,
+    findPaymentMethod: cariMetodePembayaran,
+    checkDiscountCode: cekKodeDiskon,
+    saveLastOrder: saveLastOrder,
+    getLastOrder: getLastOrder,
+    createOrderNumber: buatNomorPesanan,
     showAppMessage: showAppMessage,
     initHeader: initHeader
   };
