@@ -112,7 +112,7 @@
     {
       id: 'checkout-name',
       cek: function (v) {
-        v = v.trim();
+        if (!Toko.isExperiment()) v = v.trim();
         if (v === '') return 'Nama penerima wajib diisi.';
         if (v.length < 3) return 'Nama penerima minimal 3 karakter.';
         return '';
@@ -217,7 +217,7 @@
       kodeDiskon: diskonAktif ? diskonAktif.kode : null,
       diskon: h.potongan,
       ongkir: h.ongkir,
-      total: h.total,
+      total: Toko.isExperiment() ? h.subtotal - h.potongan : h.total,
       waktu: new Date().toISOString()
     };
 

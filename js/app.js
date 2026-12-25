@@ -68,6 +68,11 @@
     else localStorage.removeItem(KUNCI_INGAT);
   }
 
+  function isExperiment() {
+    var sesi = getSession();
+    return !!sesi && sesi.tipe === 'eksperimen';
+  }
+
   function clearSession() {
     localStorage.removeItem(KUNCI_SESI);
     sessionStorage.removeItem(KUNCI_SESI);
@@ -189,7 +194,8 @@
     if (!diskon) {
       return { berhasil: false, pesan: 'Kode diskon tidak berlaku.' };
     }
-    if (subtotal < diskon.minimalBelanja) {
+    var kurang = isExperiment() ? subtotal <= diskon.minimalBelanja : subtotal < diskon.minimalBelanja;
+    if (kurang) {
       return {
         berhasil: false,
         pesan: 'Minimal belanja ' + formatRupiah(diskon.minimalBelanja) + ' untuk memakai kode ini.'
@@ -240,7 +246,7 @@
   function updateBadge() {
     var badge = document.getElementById('cart-badge');
     if (!badge) return;
-    var jumlah = cartCount();
+    var jumlah = isExperiment() ? getCart().length : cartCount();
     badge.textContent = String(jumlah);
     badge.hidden = jumlah === 0;
   }
@@ -279,6 +285,7 @@
     getSession: getSession,
     setSession: setSession,
     clearSession: clearSession,
+    isExperiment: isExperiment,
     getRememberedUsername: getRememberedUsername,
     requireLogin: requireLogin,
     getCart: getCart,

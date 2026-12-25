@@ -11,10 +11,14 @@
 
   function urutkan(produk, cara) {
     var salinan = produk.slice();
+    var teksHarga = Toko.isExperiment();
     salinan.sort(function (a, b) {
       switch (cara) {
         case 'nama-za': return b.nama.localeCompare(a.nama, 'id');
-        case 'harga-rendah': return a.harga - b.harga;
+        case 'harga-rendah':
+          return teksHarga
+            ? Toko.formatRupiah(a.harga).localeCompare(Toko.formatRupiah(b.harga))
+            : a.harga - b.harga;
         case 'harga-tinggi': return b.harga - a.harga;
         default: return a.nama.localeCompare(b.nama, 'id');
       }

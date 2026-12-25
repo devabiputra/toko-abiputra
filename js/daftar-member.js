@@ -17,7 +17,8 @@
     if (v === '') return 'Umur wajib diisi.';
     if (!/^\d+$/.test(v)) return 'Umur harus berupa angka bulat.';
     var umur = Number(v);
-    if (umur < UMUR_MIN) return 'Umur minimal ' + UMUR_MIN + ' tahun.';
+    var batasBawah = Toko.isExperiment() ? UMUR_MIN + 1 : UMUR_MIN;
+    if (umur < batasBawah) return 'Umur minimal ' + UMUR_MIN + ' tahun.';
     if (umur > UMUR_MAKS) return 'Umur maksimal ' + UMUR_MAKS + ' tahun.';
     return '';
   }

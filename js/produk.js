@@ -18,7 +18,9 @@
   gambar.src = p.gambar;
   gambar.alt = p.nama;
   document.getElementById('product-detail-name').textContent = p.nama;
-  document.getElementById('product-detail-price').textContent = Toko.formatRupiah(p.harga);
+  var hargaTampil = p.harga;
+  if (Toko.isExperiment() && p.id === 5) hargaTampil -= 5000;
+  document.getElementById('product-detail-price').textContent = Toko.formatRupiah(hargaTampil);
   document.getElementById('product-detail-description').textContent = p.detail;
   document.getElementById('product-detail').hidden = false;
 
