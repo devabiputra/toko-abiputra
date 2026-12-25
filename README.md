@@ -21,6 +21,8 @@ Password semua akun: `abiputra123`
 | `pembeli_lambat` | Login berhasil, tapi butuh beberapa detik (latihan *explicit wait*) |
 | `pembeli_bug` | Ada beberapa bug tersembunyi. Coba temukan sendiri! |
 
+Centang **Ingatkan saya** agar tetap login walau browser ditutup, dan username terisi otomatis di login berikutnya. Tanpa centang, sesi hanya berlaku di tab itu dan hilang saat tab atau browser ditutup.
+
 ## Halaman
 
 | Halaman | File |

@@ -13,6 +13,7 @@
   var form = document.getElementById('login-form');
   var inputUsername = document.getElementById('login-username');
   var inputPassword = document.getElementById('login-password');
+  var inputIngat = document.getElementById('login-remember');
   var tombol = document.getElementById('login-button');
   var loading = document.getElementById('login-loading');
   var kotakError = document.getElementById('login-error');
@@ -40,6 +41,14 @@
     tombol.disabled = aktif;
     inputUsername.disabled = aktif;
     inputPassword.disabled = aktif;
+    inputIngat.disabled = aktif;
+  }
+
+  // Username yang diingat langsung terisi.
+  var diingat = Toko.getRememberedUsername();
+  if (diingat) {
+    inputUsername.value = diingat;
+    inputIngat.checked = true;
   }
 
   var alasan = new URLSearchParams(location.search).get('alasan');
@@ -80,13 +89,13 @@
     if (akun.tipe === 'lambat') {
       setSedangMasuk(true);
       setTimeout(function () {
-        Toko.setSession(akun);
+        Toko.setSession(akun, inputIngat.checked);
         location.href = 'katalog.html';
       }, JEDA_LAMBAT_MS);
       return;
     }
 
-    Toko.setSession(akun);
+    Toko.setSession(akun, inputIngat.checked);
     location.href = 'katalog.html';
   });
 })();

@@ -7,12 +7,13 @@
 
   var DATA = window.TOKO_DATA;
   var KUNCI_SESI = 'toko_abiputra_sesi';
+  var KUNCI_INGAT = 'toko_abiputra_ingat_username';
   var AWALAN_KERANJANG = 'toko_abiputra_keranjang_';
   var JUMLAH_MAKS = 10;
 
-  function bacaJSON(kunci, cadangan) {
+  function bacaJSON(kunci, cadangan, wadah) {
     try {
-      var isi = localStorage.getItem(kunci);
+      var isi = (wadah || localStorage).getItem(kunci);
       return isi ? JSON.parse(isi) : cadangan;
     } catch (e) {
       return cadangan;
@@ -51,18 +52,29 @@
 
   /* ---------- Sesi ---------- */
 
+  // "Ingatkan saya" dicentang: sesi di localStorage (tetap ada setelah browser ditutup).
+  // Tidak dicentang: sesi di sessionStorage (hilang saat tab/browser ditutup).
   function getSession() {
-    var sesi = bacaJSON(KUNCI_SESI, null);
+    var sesi = bacaJSON(KUNCI_SESI, null, sessionStorage) || bacaJSON(KUNCI_SESI, null, localStorage);
     if (!sesi || !cariAkun(sesi.username)) return null;
     return sesi;
   }
 
-  function setSession(akun) {
-    simpanJSON(KUNCI_SESI, { username: akun.username, nama: akun.nama, tipe: akun.tipe });
+  function setSession(akun, ingat) {
+    clearSession();
+    var wadah = ingat ? localStorage : sessionStorage;
+    wadah.setItem(KUNCI_SESI, JSON.stringify({ username: akun.username, nama: akun.nama, tipe: akun.tipe }));
+    if (ingat) localStorage.setItem(KUNCI_INGAT, akun.username);
+    else localStorage.removeItem(KUNCI_INGAT);
   }
 
   function clearSession() {
     localStorage.removeItem(KUNCI_SESI);
+    sessionStorage.removeItem(KUNCI_SESI);
+  }
+
+  function getRememberedUsername() {
+    return localStorage.getItem(KUNCI_INGAT) || '';
   }
 
   // Panggil di awal halaman yang butuh login.
@@ -267,6 +279,7 @@
     getSession: getSession,
     setSession: setSession,
     clearSession: clearSession,
+    getRememberedUsername: getRememberedUsername,
     requireLogin: requireLogin,
     getCart: getCart,
     isInCart: isInCart,
