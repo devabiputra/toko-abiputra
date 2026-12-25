@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Member · Toko Abiputra</title>
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-member">
+  <header class="site-header" id="site-header" data-testid="site-header">
+    <div class="container header-inner">
+      <a href="katalog.html" class="brand" id="brand" data-testid="brand">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span class="brand-name">Toko Abiputra</span>
+      </a>
+      <nav class="main-nav" id="main-nav" data-testid="main-nav" aria-label="Menu utama">
+        <a href="katalog.html" id="nav-catalog" data-testid="nav-catalog" class="nav-link">Katalog</a>
+        <a href="keranjang.html" id="nav-cart" data-testid="nav-cart" class="nav-link">
+          Keranjang <span id="cart-badge" data-testid="cart-badge" class="badge" hidden>0</span>
+        </a>
+        <a href="daftar-member.html" id="nav-member" data-testid="nav-member" class="nav-link active" aria-current="page">Member</a>
+      </nav>
+      <div class="user-area" id="user-area" data-testid="user-area">
+        <span id="user-info" data-testid="user-info" class="user-info">Halo, <strong id="user-name" data-testid="user-name"></strong></span>
+        <button type="button" id="reset-button" data-testid="reset-button" class="btn btn-ghost btn-small">Reset</button>
+        <button type="button" id="logout-button" data-testid="logout-button" class="btn btn-outline btn-small">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main" id="main-content">
+    <div id="app-message" data-testid="app-message" class="alert alert-success" role="status" hidden></div>
+
+    <div class="member-wrap">
+      <div class="page-head">
+        <div>
+          <h1 id="page-title" data-testid="page-title">Daftar Member Abiputra</h1>
+          <p class="muted">Jadi member untuk mendapat info promo dan produk baru. Program ini rekaan, khusus untuk latihan.</p>
+        </div>
+      </div>
+
+      <form class="card" id="register-form" data-testid="register-form" novalidate>
+        <div id="register-error" data-testid="register-error" class="alert alert-error" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="member-name">Nama lengkap</label>
+          <input type="text" id="member-name" data-testid="member-name" name="nama" autocomplete="name">
+          <p class="field-error" id="member-name-error" data-testid="member-name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="member-email">Email</label>
+          <input type="text" id="member-email" data-testid="member-email" name="email" inputmode="email"
+                 autocomplete="email" placeholder="contoh: nama@email.com">
+          <p class="field-error" id="member-email-error" data-testid="member-email-error" hidden></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="member-phone">Nomor HP</label>
+            <input type="tel" id="member-phone" data-testid="member-phone" name="telepon" inputmode="numeric"
+                   autocomplete="tel" placeholder="contoh: 081234567890">
+            <p class="field-error" id="member-phone-error" data-testid="member-phone-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="member-age">Umur</label>
+            <input type="text" id="member-age" data-testid="member-age" name="umur" inputmode="numeric"
+                   autocomplete="off" placeholder="17 sampai 60">
+            <p class="field-hint muted small" id="member-age-hint">Member terbuka untuk umur 17 sampai 60 tahun.</p>
+            <p class="field-error" id="member-age-error" data-testid="member-age-error" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="field choice-group" id="interest-options" data-testid="interest-options">
+          <legend>Minat produk <span class="muted small">(pilih minimal satu)</span></legend>
+          <label class="radio-option" for="interest-pakaian">
+            <input type="checkbox" id="interest-pakaian" data-testid="interest-pakaian" name="minat" value="pakaian">
+            <span>Pakaian</span>
+          </label>
+          <label class="radio-option" for="interest-alat-tulis">
+            <input type="checkbox" id="interest-alat-tulis" data-testid="interest-alat-tulis" name="minat" value="alat-tulis">
+            <span>Alat tulis</span>
+          </label>
+          <label class="radio-option" for="interest-aksesoris">
+            <input type="checkbox" id="interest-aksesoris" data-testid="interest-aksesoris" name="minat" value="aksesoris">
+            <span>Aksesoris</span>
+          </label>
+          <p class="field-error" id="interest-error" data-testid="interest-error" hidden></p>
+        </fieldset>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="member-password">Password</label>
+            <input type="password" id="member-password" data-testid="member-password" name="password"
+                   autocomplete="new-password">
+            <p class="field-hint muted small">Minimal 8 karakter, berisi huruf dan angka.</p>
+            <p class="field-error" id="member-password-error" data-testid="member-password-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="member-password-confirm">Konfirmasi password</label>
+            <input type="password" id="member-password-confirm" data-testid="member-password-confirm" name="password-konfirmasi"
+                   autocomplete="new-password">
+            <p class="field-error" id="member-password-confirm-error" data-testid="member-password-confirm-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="radio-option" for="member-terms">
+            <input type="checkbox" id="member-terms" data-testid="member-terms" name="setuju">
+            <span>Saya setuju dengan syarat dan ketentuan member.</span>
+          </label>
+          <p class="field-error" id="member-terms-error" data-testid="member-terms-error" hidden></p>
+        </div>
+
+        <button type="submit" id="register-button" data-testid="register-button" class="btn btn-primary btn-block">Daftar jadi member</button>
+      </form>
+
+      <section class="card order-success" id="register-success" data-testid="register-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2 id="register-success-title" data-testid="register-success-title" tabindex="-1">Pendaftaran member berhasil!</h2>
+        <p class="muted">Selamat bergabung di Member Abiputra.</p>
+
+        <dl class="order-details">
+          <div class="summary-row">
+            <dt>Nomor member</dt>
+            <dd id="member-number" data-testid="member-number"></dd>
+          </div>
+          <div class="summary-row">
+            <dt>Nama</dt>
+            <dd id="member-result-name" data-testid="member-result-name"></dd>
+          </div>
+          <div class="summary-row">
+            <dt>Email</dt>
+            <dd id="member-result-email" data-testid="member-result-email"></dd>
+          </div>
+          <div class="summary-row">
+            <dt>Umur</dt>
+            <dd id="member-result-age" data-testid="member-result-age"></dd>
+          </div>
+        </dl>
+
+        <div class="button-row">
+          <button type="button" id="register-again" data-testid="register-again" class="btn btn-outline">Daftarkan member lain</button>
+          <a href="katalog.html" id="member-to-catalog" data-testid="member-to-catalog" class="btn btn-primary">Lihat katalog</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" data-testid="site-footer">
+    <div class="container">Aplikasi latihan · Ruang QA</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/daftar-member.js"></script>
+</body>
+</html>

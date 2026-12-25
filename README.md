@@ -31,8 +31,17 @@ Password semua akun: `abiputra123`
 | Keranjang | `keranjang.html` |
 | Checkout | `checkout.html` |
 | Pesanan berhasil | `pesanan-berhasil.html` |
+| Daftar member | `daftar-member.html` |
 
-Pendaftaran member dan halaman latihan (alert, iframe, dll.) menyusul.
+Halaman latihan (alert, iframe, dll.) menyusul.
+
+## Aturan daftar member
+
+- Nama lengkap 3–50 karakter, email dengan format yang wajar, nomor HP sama seperti di checkout.
+- Umur berupa bilangan bulat **17 sampai 60** tahun.
+- Pilih minimal satu minat produk.
+- Password minimal 8 karakter dan berisi huruf serta angka. Konfirmasi harus sama.
+- Syarat dan ketentuan wajib dicentang.
 
 ## Aturan checkout
 

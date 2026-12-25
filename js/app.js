@@ -138,6 +138,18 @@
     document.addEventListener('toko:keranjang-berubah', fungsi);
   }
 
+  /* ---------- Validasi bersama ---------- */
+
+  // Mengembalikan pesan error, atau '' kalau valid.
+  function cekNomorHp(nilai) {
+    var v = String(nilai || '').trim();
+    if (v === '') return 'Nomor HP wajib diisi.';
+    if (!/^\d+$/.test(v)) return 'Nomor HP hanya boleh berisi angka.';
+    if (v.indexOf('08') !== 0) return 'Nomor HP harus diawali 08.';
+    if (v.length < 10 || v.length > 13) return 'Nomor HP harus 10 sampai 13 digit.';
+    return '';
+  }
+
   /* ---------- Checkout ---------- */
 
   function cariDariDaftar(daftar, kode) {
@@ -265,6 +277,7 @@
     cartCount: cartCount,
     cartTotal: cartTotal,
     onCartChange: onCartChange,
+    validatePhone: cekNomorHp,
     findCity: cariKota,
     findPaymentMethod: cariMetodePembayaran,
     checkDiscountCode: cekKodeDiskon,

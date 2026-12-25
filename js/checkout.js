@@ -120,14 +120,7 @@
     },
     {
       id: 'checkout-phone',
-      cek: function (v) {
-        v = v.trim();
-        if (v === '') return 'Nomor HP wajib diisi.';
-        if (!/^\d+$/.test(v)) return 'Nomor HP hanya boleh berisi angka.';
-        if (v.indexOf('08') !== 0) return 'Nomor HP harus diawali 08.';
-        if (v.length < 10 || v.length > 13) return 'Nomor HP harus 10 sampai 13 digit.';
-        return '';
-      }
+      cek: Toko.validatePhone
     },
     {
       id: 'checkout-address',
