@@ -61,10 +61,15 @@ Centang **Ingatkan saya** agar tetap login walau browser ditutup, dan username t
 - Password minimal 8 karakter dan berisi huruf serta angka. Konfirmasi harus sama.
 - Syarat dan ketentuan wajib dicentang.
 
+## Aturan keranjang
+
+- Jumlah per produk **1 sampai 10**. Isian di luar rentang itu (termasuk bukan angka) ditolak dengan pesan *"Jumlah 1 sampai 10"*, lalu jumlah kembali ke nilai sebelumnya.
+- Produk dengan stok habis bertanda **Stok habis** di katalog, detail produk, dan keranjang. Selama produk itu ada di keranjang, tombol **Checkout** nonaktif.
+
 ## Aturan checkout
 
 - Ongkos kirim tergantung kota tujuan (Jakarta Rp10.000 sampai Makassar Rp30.000).
-- Kode diskon latihan `HEMAT10`: potongan 10% dari subtotal, berlaku untuk subtotal minimal Rp100.000. Ongkir tidak ikut didiskon.
+- Kode diskon latihan `HEMAT10`: potongan 10% dari subtotal, **maksimal Rp50.000**, berlaku untuk subtotal minimal Rp100.000. Hanya satu kode per transaksi. Ongkir tidak ikut didiskon.
 - Semua field pengiriman wajib diisi. Nomor HP diawali `08` dan berisi 10–13 angka, kode pos 5 angka.
 
 ## Tips untuk automation

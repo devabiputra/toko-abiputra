@@ -22,6 +22,13 @@
   if (Toko.isExperiment() && p.id === 5) hargaTampil -= 5000;
   document.getElementById('product-detail-price').textContent = Toko.formatRupiah(hargaTampil);
   document.getElementById('product-detail-description').textContent = p.detail;
+  var infoStok = document.getElementById('product-detail-stock');
+  if (Toko.isOutOfStock(p.id)) {
+    infoStok.textContent = 'Stok habis';
+    infoStok.className = 'stock-label';
+  } else {
+    infoStok.textContent = 'Stok: ' + p.stok;
+  }
   document.getElementById('product-detail').hidden = false;
 
   // Id tombol mengikuti pola di katalog: add-to-cart-<id> / remove-from-cart-<id>.

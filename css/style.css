@@ -536,6 +536,35 @@ input:disabled {
   color: var(--primary);
 }
 
+.stock-label {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.stock-info {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cart-product .stock-label {
+  display: block;
+  width: fit-content;
+  margin-top: 0.3rem;
+}
+
+.checkout-blocked {
+  margin: 0.6rem 0 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 /* ---------- Detail produk ---------- */
 
 .product-detail {
@@ -684,7 +713,8 @@ input:disabled {
   color: var(--primary);
 }
 
-.cart-summary .btn + .btn {
+.cart-summary .btn + .btn,
+.cart-summary .checkout-blocked + .btn {
   margin-top: 0.75rem;
 }
 

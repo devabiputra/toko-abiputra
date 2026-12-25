@@ -55,6 +55,9 @@
         '<p class="product-desc">' + p.ringkas + '</p>' +
         '<div class="product-footer">' +
           '<span class="product-price" id="product-price-' + p.id + '" data-testid="product-price-' + p.id + '">' + Toko.formatRupiah(p.harga) + '</span>' +
+          (Toko.isOutOfStock(p.id)
+            ? '<span class="stock-label" id="stock-label-' + p.id + '" data-testid="stock-label-' + p.id + '">Stok habis</span>'
+            : '') +
           '<button type="button" data-product-id="' + p.id + '"></button>' +
         '</div>' +
       '</div>';

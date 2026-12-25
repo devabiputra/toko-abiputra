@@ -9,6 +9,10 @@
     location.replace('keranjang.html?alasan=keranjang-kosong');
     return;
   }
+  if (Toko.cartHasOutOfStock()) {
+    location.replace('keranjang.html?alasan=stok-habis');
+    return;
+  }
 
   Toko.initHeader();
 

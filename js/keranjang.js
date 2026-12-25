@@ -30,7 +30,12 @@
       '<td>' +
         '<div class="cart-product">' +
           '<img src="' + p.gambar + '" alt="">' +
-          '<a href="produk.html?id=' + id + '" id="cart-item-name-' + id + '" data-testid="cart-item-name-' + id + '">' + p.nama + '</a>' +
+          '<div>' +
+            '<a href="produk.html?id=' + id + '" id="cart-item-name-' + id + '" data-testid="cart-item-name-' + id + '">' + p.nama + '</a>' +
+            (Toko.isOutOfStock(id)
+              ? '<span class="stock-label" id="cart-item-stock-' + id + '" data-testid="cart-item-stock-' + id + '">Stok habis</span>'
+              : '') +
+          '</div>' +
         '</div>' +
       '</td>' +
       '<td id="cart-item-price-' + id + '" data-testid="cart-item-price-' + id + '">' + Toko.formatRupiah(p.harga) + '</td>' +
@@ -61,6 +66,10 @@
     isi.forEach(function (item) { tbody.appendChild(buatBaris(item)); });
     document.getElementById('cart-count').textContent = Toko.cartCount() + ' barang';
     document.getElementById('cart-total').textContent = Toko.formatRupiah(Toko.cartTotal());
+
+    var adaHabis = Toko.cartHasOutOfStock();
+    document.getElementById('checkout-button').disabled = adaHabis;
+    document.getElementById('checkout-blocked').hidden = !adaHabis;
   }
 
   function jumlahSaatIni(id) {
@@ -91,20 +100,13 @@
     if (input.tagName !== 'INPUT') return;
     var id = Number(input.closest('tr').getAttribute('data-product-id'));
     var nilai = input.value.trim();
+    var qty = Number(nilai);
 
-    if (!/^\d+$/.test(nilai)) {
-      tampilkanPesan('Jumlah harus berupa angka 1 sampai ' + MAKS + '.');
+    // Di luar 1-10 ditolak, jumlah kembali ke nilai sebelumnya.
+    if (!/^\d+$/.test(nilai) || qty < 1 || qty > MAKS) {
+      tampilkanPesan('Jumlah 1 sampai ' + MAKS);
       input.value = jumlahSaatIni(id);
       return;
-    }
-
-    var qty = Number(nilai);
-    if (qty < 1) {
-      qty = 1;
-      tampilkanPesan('Jumlah minimal 1. Gunakan tombol Hapus untuk mengeluarkan produk.');
-    } else if (qty > MAKS) {
-      qty = MAKS;
-      tampilkanPesan('Jumlah maksimal ' + MAKS + ' per produk.');
     }
     Toko.setQty(id, qty);
   });
@@ -113,8 +115,11 @@
     location.href = 'checkout.html';
   });
 
-  if (new URLSearchParams(location.search).get('alasan') === 'keranjang-kosong') {
+  var alasan = new URLSearchParams(location.search).get('alasan');
+  if (alasan === 'keranjang-kosong') {
     tampilkanPesan('Keranjangmu kosong, belum bisa checkout.');
+  } else if (alasan === 'stok-habis') {
+    tampilkanPesan('Ada produk yang stoknya habis, belum bisa checkout.');
   }
 
   Toko.onCartChange(tampilkan);

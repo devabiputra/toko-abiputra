@@ -145,6 +145,15 @@
     return getCart().reduce(function (total, item) { return total + item.qty; }, 0);
   }
 
+  function isOutOfStock(id) {
+    var p = cariProduk(id);
+    return !!p && p.stok <= 0;
+  }
+
+  function cartHasOutOfStock() {
+    return getCart().some(function (item) { return isOutOfStock(item.id); });
+  }
+
   function cartTotal() {
     return getCart().reduce(function (total, item) {
       return total + cariProduk(item.id).harga * item.qty;
@@ -201,7 +210,7 @@
         pesan: 'Minimal belanja ' + formatRupiah(diskon.minimalBelanja) + ' untuk memakai kode ini.'
       };
     }
-    var potongan = Math.floor(subtotal * diskon.persen / 100);
+    var potongan = Math.min(Math.floor(subtotal * diskon.persen / 100), diskon.maksimalPotongan);
     return {
       berhasil: true,
       kode: diskon.kode,
@@ -296,6 +305,8 @@
     clearCart: clearCart,
     cartCount: cartCount,
     cartTotal: cartTotal,
+    isOutOfStock: isOutOfStock,
+    cartHasOutOfStock: cartHasOutOfStock,
     onCartChange: onCartChange,
     validatePhone: cekNomorHp,
     findCity: cariKota,
