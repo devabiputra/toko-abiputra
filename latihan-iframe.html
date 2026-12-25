@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form kupon (iframe) · Toko Abiputra</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-iframe">
+  <form id="coupon-form" data-testid="coupon-form" novalidate>
+    <h2 id="coupon-title" data-testid="coupon-title">Cek kupon undian</h2>
+    <div class="field">
+      <label for="coupon-input">Kode kupon</label>
+      <div class="discount-row">
+        <input type="text" id="coupon-input" data-testid="coupon-input" name="kupon" placeholder="contoh: UNDI-2026">
+        <button type="submit" id="coupon-button" data-testid="coupon-button" class="btn btn-primary">Cek</button>
+      </div>
+    </div>
+    <p class="practice-result" id="coupon-result" data-testid="coupon-result" role="status">Belum ada kupon yang dicek.</p>
+  </form>
+
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('coupon-form');
+      var input = document.getElementById('coupon-input');
+      var hasil = document.getElementById('coupon-result');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var kode = input.value.trim().toUpperCase();
+        if (kode === '') {
+          hasil.textContent = 'Kode kupon wajib diisi.';
+          hasil.className = 'practice-result is-error';
+          return;
+        }
+        hasil.textContent = 'Kupon ' + kode + ' sudah dicatat. Semoga beruntung!';
+        hasil.className = 'practice-result is-success';
+      });
+    })();
+  </script>
+</body>
+</html>

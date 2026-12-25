@@ -32,8 +32,22 @@ Password semua akun: `abiputra123`
 | Checkout | `checkout.html` |
 | Pesanan berhasil | `pesanan-berhasil.html` |
 | Daftar member | `daftar-member.html` |
+| Halaman latihan | `latihan.html` |
 
-Halaman latihan (alert, iframe, dll.) menyusul.
+## Halaman latihan
+
+`latihan.html` berisi elemen untuk latihan Selenium. Perlu login dulu.
+
+| Bagian | Isi |
+| --- | --- |
+| 1. Dialog | Tombol `alert-button`, `confirm-button`, `prompt-button`. Hasilnya tampil di `dialog-result`. |
+| 2. Dropdown | `shipping-select` (satu pilihan, ada opsi nonaktif) dan `color-select` (banyak pilihan). |
+| 3. Checkbox dan radio | Checkbox `notif-*` dan radio `size-*`. Ada yang tercentang dari awal dan ada yang nonaktif. |
+| 4. Elemen terlambat | `delayed-message` muncul 5 detik setelah `load-data-button` diklik. `delayed-button` aktif 3 detik setelah `enable-button-trigger` diklik. |
+| 5. Iframe | `practice-iframe` berisi form kupon (`coupon-input`, `coupon-button`, `coupon-result`). |
+| 6. Tab baru | `new-tab-link` membuka tab baru, `new-window-button` membuka jendela baru. Keduanya ke `latihan-tab-baru.html`. |
+| 7. Tabel data | `product-table` dengan pencarian `table-filter`. Baris dan selnya tidak punya id. |
+| 8. Elemen tanpa id | Tombol stiker dengan class `btn-sticker` dan atribut `data-warna`. Hasilnya di `sticker-result`. |
 
 ## Aturan daftar member
 

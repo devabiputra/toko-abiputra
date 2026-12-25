@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halaman Latihan · Toko Abiputra</title>
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-practice">
+  <header class="site-header" id="site-header" data-testid="site-header">
+    <div class="container header-inner">
+      <a href="katalog.html" class="brand" id="brand" data-testid="brand">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span class="brand-name">Toko Abiputra</span>
+      </a>
+      <nav class="main-nav" id="main-nav" data-testid="main-nav" aria-label="Menu utama">
+        <a href="katalog.html" id="nav-catalog" data-testid="nav-catalog" class="nav-link">Katalog</a>
+        <a href="keranjang.html" id="nav-cart" data-testid="nav-cart" class="nav-link">
+          Keranjang <span id="cart-badge" data-testid="cart-badge" class="badge" hidden>0</span>
+        </a>
+        <a href="daftar-member.html" id="nav-member" data-testid="nav-member" class="nav-link">Member</a>
+        <a href="latihan.html" id="nav-practice" data-testid="nav-practice" class="nav-link active" aria-current="page">Latihan</a>
+      </nav>
+      <div class="user-area" id="user-area" data-testid="user-area">
+        <span id="user-info" data-testid="user-info" class="user-info">Halo, <strong id="user-name" data-testid="user-name"></strong></span>
+        <button type="button" id="reset-button" data-testid="reset-button" class="btn btn-ghost btn-small">Reset</button>
+        <button type="button" id="logout-button" data-testid="logout-button" class="btn btn-outline btn-small">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main" id="main-content">
+    <div id="app-message" data-testid="app-message" class="alert alert-success" role="status" hidden></div>
+
+    <div class="page-head">
+      <div>
+        <h1 id="page-title" data-testid="page-title">Halaman Latihan Automation</h1>
+        <p class="muted">Kumpulan elemen untuk latihan Selenium: dialog, dropdown, checkbox, wait, iframe, tab baru, dan tabel.</p>
+      </div>
+    </div>
+
+    <div class="practice-grid">
+
+      <!-- 1. Alert, confirm, prompt -->
+      <section class="card practice-section" id="section-dialog" data-testid="section-dialog" aria-labelledby="section-dialog-title">
+        <h2 id="section-dialog-title">1. Alert, confirm, dan prompt</h2>
+        <p class="muted">Klik tombol, lalu tangani dialog yang muncul.</p>
+        <div class="button-row button-row-start">
+          <button type="button" id="alert-button" data-testid="alert-button" class="btn btn-outline">Tampilkan alert</button>
+          <button type="button" id="confirm-button" data-testid="confirm-button" class="btn btn-outline">Tampilkan confirm</button>
+          <button type="button" id="prompt-button" data-testid="prompt-button" class="btn btn-outline">Tampilkan prompt</button>
+        </div>
+        <p class="practice-result" id="dialog-result" data-testid="dialog-result" role="status">Belum ada dialog yang dibuka.</p>
+      </section>
+
+      <!-- 2. Dropdown -->
+      <section class="card practice-section" id="section-dropdown" data-testid="section-dropdown" aria-labelledby="section-dropdown-title">
+        <h2 id="section-dropdown-title">2. Dropdown (select)</h2>
+        <div class="field">
+          <label for="shipping-select">Jasa pengiriman</label>
+          <select id="shipping-select" data-testid="shipping-select" name="jasa-kirim">
+            <option value="">-- Pilih jasa pengiriman --</option>
+            <option value="kilat">Kilat Nusantara</option>
+            <option value="hemat">Hemat Ekspres</option>
+            <option value="kargo">Kargo Rakyat</option>
+            <option value="sepeda" disabled>Kurir Sepeda (tidak tersedia)</option>
+          </select>
+          <p class="practice-result" id="shipping-result" data-testid="shipping-result" role="status">Belum ada jasa pengiriman dipilih.</p>
+        </div>
+        <div class="field">
+          <label for="color-select">Warna favorit (bisa pilih lebih dari satu, tahan Ctrl)</label>
+          <select id="color-select" data-testid="color-select" name="warna" multiple size="5">
+            <option value="merah">Merah</option>
+            <option value="hijau">Hijau</option>
+            <option value="biru">Biru</option>
+            <option value="kuning">Kuning</option>
+            <option value="hitam">Hitam</option>
+          </select>
+          <p class="practice-result" id="color-result" data-testid="color-result" role="status">Belum ada warna dipilih.</p>
+        </div>
+      </section>
+
+      <!-- 3. Checkbox dan radio -->
+      <section class="card practice-section" id="section-choice" data-testid="section-choice" aria-labelledby="section-choice-title">
+        <h2 id="section-choice-title">3. Checkbox dan radio button</h2>
+        <fieldset class="choice-group" id="notification-options" data-testid="notification-options">
+          <legend>Notifikasi promo</legend>
+          <label class="radio-option" for="notif-email">
+            <input type="checkbox" id="notif-email" data-testid="notif-email" name="notifikasi" value="Email" checked>
+            Email
+          </label>
+          <label class="radio-option" for="notif-sms">
+            <input type="checkbox" id="notif-sms" data-testid="notif-sms" name="notifikasi" value="SMS">
+            SMS
+          </label>
+          <label class="radio-option" for="notif-chat">
+            <input type="checkbox" id="notif-chat" data-testid="notif-chat" name="notifikasi" value="Aplikasi chat">
+            Aplikasi chat
+          </label>
+          <label class="radio-option" for="notif-phone">
+            <input type="checkbox" id="notif-phone" data-testid="notif-phone" name="notifikasi" value="Telepon" disabled>
+            Telepon (tidak tersedia)
+          </label>
+        </fieldset>
+        <p class="practice-result" id="notification-result" data-testid="notification-result" role="status"></p>
+
+        <fieldset class="choice-group" id="size-options" data-testid="size-options">
+          <legend>Ukuran kaos</legend>
+          <label class="radio-option" for="size-s">
+            <input type="radio" id="size-s" data-testid="size-s" name="ukuran" value="S"> S
+          </label>
+          <label class="radio-option" for="size-m">
+            <input type="radio" id="size-m" data-testid="size-m" name="ukuran" value="M" checked> M
+          </label>
+          <label class="radio-option" for="size-l">
+            <input type="radio" id="size-l" data-testid="size-l" name="ukuran" value="L"> L
+          </label>
+          <label class="radio-option" for="size-xl">
+            <input type="radio" id="size-xl" data-testid="size-xl" name="ukuran" value="XL" disabled> XL (stok habis)
+          </label>
+        </fieldset>
+        <p class="practice-result" id="size-result" data-testid="size-result" role="status"></p>
+      </section>
+
+      <!-- 4. Elemen yang muncul terlambat -->
+      <section class="card practice-section" id="section-wait" data-testid="section-wait" aria-labelledby="section-wait-title">
+        <h2 id="section-wait-title">4. Elemen yang muncul terlambat</h2>
+
+        <h3 class="practice-subtitle">a. Teks muncul setelah 5 detik</h3>
+        <button type="button" id="load-data-button" data-testid="load-data-button" class="btn btn-outline">Muat data</button>
+        <p class="loading" id="loading-indicator" data-testid="loading-indicator" role="status" hidden>
+          <span class="spinner" aria-hidden="true"></span> Sedang memuat data...
+        </p>
+        <p class="alert alert-success practice-alert" id="delayed-message" data-testid="delayed-message" role="status" hidden>Data berhasil dimuat!</p>
+
+        <h3 class="practice-subtitle">b. Tombol aktif setelah 3 detik</h3>
+        <div class="button-row button-row-start">
+          <button type="button" id="enable-button-trigger" data-testid="enable-button-trigger" class="btn btn-outline">Aktifkan tombol</button>
+          <button type="button" id="delayed-button" data-testid="delayed-button" class="btn btn-primary" disabled>Klik saya</button>
+        </div>
+        <p class="practice-result" id="delayed-button-result" data-testid="delayed-button-result" role="status">Tombol "Klik saya" masih nonaktif.</p>
+      </section>
+
+      <!-- 5. Iframe -->
+      <section class="card practice-section" id="section-iframe" data-testid="section-iframe" aria-labelledby="section-iframe-title">
+        <h2 id="section-iframe-title">5. Iframe</h2>
+        <p class="muted">Form di bawah ada di dalam iframe. Pindah dulu ke iframe sebelum mengisinya.</p>
+        <iframe src="latihan-iframe.html" id="practice-iframe" data-testid="practice-iframe" name="practice-iframe"
+                title="Form kupon di dalam iframe" class="practice-iframe"></iframe>
+        <p class="practice-result" id="iframe-outside-text" data-testid="iframe-outside-text">Teks ini ada di luar iframe.</p>
+      </section>
+
+      <!-- 6. Tab dan jendela baru -->
+      <section class="card practice-section" id="section-window" data-testid="section-window" aria-labelledby="section-window-title">
+        <h2 id="section-window-title">6. Tab dan jendela baru</h2>
+        <p class="muted">Halaman baru terbuka di tab lain. Pindah ke tab itu, cek isinya, lalu kembali ke sini.</p>
+        <div class="button-row button-row-start">
+          <a href="latihan-tab-baru.html" target="_blank" id="new-tab-link" data-testid="new-tab-link" class="btn btn-outline">Buka tab baru</a>
+          <button type="button" id="new-window-button" data-testid="new-window-button" class="btn btn-outline">Buka jendela baru</button>
+        </div>
+      </section>
+
+      <!-- 7. Tabel data -->
+      <section class="card practice-section practice-wide" id="section-table" data-testid="section-table" aria-labelledby="section-table-title">
+        <h2 id="section-table-title">7. Tabel data</h2>
+        <p class="muted">Baris dan sel tabel sengaja tidak punya id. Pakai CSS selector atau XPath untuk membaca isinya.</p>
+        <div class="field table-filter">
+          <label for="table-filter">Cari produk</label>
+          <input type="text" id="table-filter" data-testid="table-filter" placeholder="Ketik nama atau kategori">
+        </div>
+        <p class="muted" id="table-count" data-testid="table-count" role="status">Menampilkan 8 dari 8 produk</p>
+        <div class="cart-table-wrap">
+          <table class="data-table" id="product-table" data-testid="product-table">
+            <thead>
+              <tr>
+                <th scope="col">No</th>
+                <th scope="col">Produk</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Harga</th>
+                <th scope="col">Stok</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Kaos Polos Abiputra</td><td>Pakaian</td><td>Rp75.000</td><td>24</td></tr>
+              <tr><td>2</td><td>Tumbler Bambu 500 ml</td><td>Peralatan</td><td>Rp85.000</td><td>12</td></tr>
+              <tr><td>3</td><td>Tas Kanvas Serbaguna</td><td>Tas</td><td>Rp65.000</td><td>0</td></tr>
+              <tr><td>4</td><td>Buku Catatan Kraft</td><td>Alat tulis</td><td>Rp25.000</td><td>40</td></tr>
+              <tr><td>5</td><td>Topi Lapangan</td><td>Aksesoris</td><td>Rp55.000</td><td>8</td></tr>
+              <tr><td>6</td><td>Kaus Kaki Garis (isi 2)</td><td>Pakaian</td><td>Rp15.000</td><td>0</td></tr>
+              <tr><td>7</td><td>Pulpen Kayu</td><td>Alat tulis</td><td>Rp10.000</td><td>75</td></tr>
+              <tr><td>8</td><td>Payung Lipat Mini</td><td>Aksesoris</td><td>Rp120.000</td><td>5</td></tr>
+              <tr class="table-empty" id="table-empty" data-testid="table-empty" hidden><td colspan="5">Tidak ada produk yang cocok.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. Elemen tanpa id -->
+      <section class="card practice-section practice-wide" aria-labelledby="section-noid-title">
+        <h2 id="section-noid-title">8. Elemen tanpa id</h2>
+        <p class="muted">Tombol di bawah tidak punya id. Cari dengan class, atribut <code>data-warna</code>, atau teks tombolnya.</p>
+        <div class="sticker-row">
+          <button type="button" class="btn btn-sticker" data-warna="merah">Stiker merah</button>
+          <button type="button" class="btn btn-sticker" data-warna="hijau">Stiker hijau</button>
+          <button type="button" class="btn btn-sticker" data-warna="biru">Stiker biru</button>
+        </div>
+        <ul class="tip-list">
+          <li>Klik stiker untuk memilihnya.</li>
+          <li>Stiker yang sedang dipilih mendapat class <code>is-selected</code>.</li>
+        </ul>
+        <p class="practice-result" id="sticker-result" data-testid="sticker-result" role="status">Belum ada stiker dipilih.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" data-testid="site-footer">
+    <div class="container">Aplikasi latihan · Ruang QA</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/latihan.js"></script>
+</body>
+</html>
