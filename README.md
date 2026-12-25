@@ -6,7 +6,9 @@ Ini bukan toko sungguhan. Tidak ada pembayaran, server, atau data asli. Semua na
 
 ## Cara membuka
 
-Cukup buka `index.html` di browser (Chrome, Firefox, atau Edge versi terbaru). Tidak perlu instal apa pun.
+**Versi online:** https://devabiputra.github.io/toko-abiputra/
+
+Atau unduh repo ini, lalu buka `index.html` di browser (Chrome, Firefox, atau Edge versi terbaru). Tidak perlu instal apa pun.
 
 Bisa juga lewat server lokal sederhana, misalnya ekstensi *Live Server* di VS Code.
 
