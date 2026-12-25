@@ -1,0 +1,47 @@
+(function () {
+  'use strict';
+
+  var Toko = window.Toko;
+  if (!Toko.requireLogin()) return;
+  Toko.initHeader();
+
+  var id = Number(new URLSearchParams(location.search).get('id'));
+  var p = Toko.findProduct(id);
+
+  if (!p) {
+    document.getElementById('product-not-found').hidden = false;
+    return;
+  }
+
+  document.title = p.nama + ' · Toko Abiputra';
+  var gambar = document.getElementById('product-detail-image');
+  gambar.src = p.gambar;
+  gambar.alt = p.nama;
+  document.getElementById('product-detail-name').textContent = p.nama;
+  document.getElementById('product-detail-price').textContent = Toko.formatRupiah(p.harga);
+  document.getElementById('product-detail-description').textContent = p.detail;
+  document.getElementById('product-detail').hidden = false;
+
+  // Id tombol mengikuti pola di katalog: add-to-cart-<id> / remove-from-cart-<id>.
+  var tombol = document.getElementById('add-to-cart');
+
+  function aturTombol() {
+    var sudahAda = Toko.isInCart(p.id);
+    var idBaru = (sudahAda ? 'remove-from-cart-' : 'add-to-cart-') + p.id;
+    tombol.id = idBaru;
+    tombol.setAttribute('data-testid', idBaru);
+    tombol.textContent = sudahAda ? 'Hapus dari keranjang' : 'Tambah ke keranjang';
+    tombol.className = 'btn ' + (sudahAda ? 'btn-outline' : 'btn-primary');
+  }
+
+  tombol.addEventListener('click', function () {
+    if (Toko.isInCart(p.id)) {
+      Toko.removeFromCart(p.id);
+    } else {
+      Toko.addToCart(p.id);
+    }
+  });
+
+  Toko.onCartChange(aturTombol);
+  aturTombol();
+})();

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · Toko Abiputra</title>
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-login">
+  <header class="site-header" id="site-header" data-testid="site-header">
+    <div class="container header-inner">
+      <span class="brand" id="brand" data-testid="brand">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span class="brand-name">Toko Abiputra</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="container main" id="main-content">
+    <div class="login-layout">
+      <section class="card login-card" aria-labelledby="login-title">
+        <h1 id="login-title" data-testid="login-title">Masuk ke Toko Abiputra</h1>
+        <p class="muted">Toko online rekaan untuk latihan testing.</p>
+
+        <div id="login-message" data-testid="login-message" class="alert alert-info" role="status" hidden></div>
+        <div id="login-error" data-testid="login-error" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="login-form" data-testid="login-form" novalidate>
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" data-testid="login-username" name="username"
+                   autocomplete="username" placeholder="contoh: pembeli">
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" data-testid="login-password" name="password"
+                   autocomplete="current-password" placeholder="Masukkan password">
+          </div>
+          <button type="submit" id="login-button" data-testid="login-button" class="btn btn-primary btn-block">Masuk</button>
+          <div id="login-loading" data-testid="login-loading" class="loading" role="status" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Sedang masuk, tunggu sebentar…</span>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card accounts-card">
+        <h2>Akun latihan</h2>
+        <p>Password untuk semua akun: <code>abiputra123</code></p>
+        <table class="accounts-table">
+          <thead>
+            <tr>
+              <th scope="col">Username</th>
+              <th scope="col">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>pembeli</code></td>
+              <td>Akun normal</td>
+            </tr>
+            <tr>
+              <td><code>pembeli_terkunci</code></td>
+              <td>Akun yang sedang terkunci</td>
+            </tr>
+            <tr>
+              <td><code>pembeli_lambat</code></td>
+              <td>Bisa masuk, tapi prosesnya lambat</td>
+            </tr>
+            <tr>
+              <td><code>pembeli_bug</code></td>
+              <td>Ada bug tersembunyi. Bisa kamu temukan?</td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" data-testid="site-footer">
+    <div class="container">Aplikasi latihan · Ruang QA</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

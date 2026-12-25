@@ -1,0 +1,212 @@
+/*
+ * Fungsi bersama untuk semua halaman Toko Abiputra:
+ * sesi login, keranjang, header, dan format Rupiah.
+ */
+(function () {
+  'use strict';
+
+  var DATA = window.TOKO_DATA;
+  var KUNCI_SESI = 'toko_abiputra_sesi';
+  var AWALAN_KERANJANG = 'toko_abiputra_keranjang_';
+  var JUMLAH_MAKS = 10;
+
+  function bacaJSON(kunci, cadangan) {
+    try {
+      var isi = localStorage.getItem(kunci);
+      return isi ? JSON.parse(isi) : cadangan;
+    } catch (e) {
+      return cadangan;
+    }
+  }
+
+  function simpanJSON(kunci, nilai) {
+    localStorage.setItem(kunci, JSON.stringify(nilai));
+  }
+
+  /* ---------- Format ---------- */
+
+  // 75000 -> "Rp75.000"
+  function formatRupiah(angka) {
+    var bulat = Math.round(Number(angka) || 0);
+    var teks = String(Math.abs(bulat)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (bulat < 0 ? '-' : '') + 'Rp' + teks;
+  }
+
+  /* ---------- Data ---------- */
+
+  function cariAkun(username) {
+    for (var i = 0; i < DATA.akun.length; i++) {
+      if (DATA.akun[i].username === username) return DATA.akun[i];
+    }
+    return null;
+  }
+
+  function cariProduk(id) {
+    var angka = Number(id);
+    for (var i = 0; i < DATA.produk.length; i++) {
+      if (DATA.produk[i].id === angka) return DATA.produk[i];
+    }
+    return null;
+  }
+
+  /* ---------- Sesi ---------- */
+
+  function getSession() {
+    var sesi = bacaJSON(KUNCI_SESI, null);
+    if (!sesi || !cariAkun(sesi.username)) return null;
+    return sesi;
+  }
+
+  function setSession(akun) {
+    simpanJSON(KUNCI_SESI, { username: akun.username, nama: akun.nama, tipe: akun.tipe });
+  }
+
+  function clearSession() {
+    localStorage.removeItem(KUNCI_SESI);
+  }
+
+  // Panggil di awal halaman yang butuh login.
+  function requireLogin() {
+    var sesi = getSession();
+    if (!sesi) {
+      location.replace('index.html?alasan=belum-login');
+      return null;
+    }
+    return sesi;
+  }
+
+  /* ---------- Keranjang ---------- */
+
+  function kunciKeranjang() {
+    var sesi = getSession();
+    return AWALAN_KERANJANG + (sesi ? sesi.username : 'tamu');
+  }
+
+  // Bentuk data: [{ id: 1, qty: 2 }, ...] sesuai urutan dimasukkan.
+  function getCart() {
+    var isi = bacaJSON(kunciKeranjang(), []);
+    if (!Array.isArray(isi)) return [];
+    return isi.filter(function (item) {
+      return item && cariProduk(item.id) && item.qty >= 1;
+    });
+  }
+
+  function saveCart(isi) {
+    simpanJSON(kunciKeranjang(), isi);
+    document.dispatchEvent(new CustomEvent('toko:keranjang-berubah'));
+  }
+
+  function isInCart(id) {
+    return getCart().some(function (item) { return item.id === Number(id); });
+  }
+
+  function addToCart(id) {
+    var isi = getCart();
+    if (!isi.some(function (item) { return item.id === Number(id); })) {
+      isi.push({ id: Number(id), qty: 1 });
+    }
+    saveCart(isi);
+  }
+
+  function removeFromCart(id) {
+    saveCart(getCart().filter(function (item) { return item.id !== Number(id); }));
+  }
+
+  function setQty(id, qty) {
+    var isi = getCart();
+    isi.forEach(function (item) {
+      if (item.id === Number(id)) item.qty = qty;
+    });
+    saveCart(isi);
+  }
+
+  function clearCart() {
+    saveCart([]);
+  }
+
+  function cartCount() {
+    return getCart().reduce(function (total, item) { return total + item.qty; }, 0);
+  }
+
+  function cartTotal() {
+    return getCart().reduce(function (total, item) {
+      return total + cariProduk(item.id).harga * item.qty;
+    }, 0);
+  }
+
+  function onCartChange(fungsi) {
+    document.addEventListener('toko:keranjang-berubah', fungsi);
+  }
+
+  /* ---------- Pesan ---------- */
+
+  var timerPesan = null;
+
+  // Tampilkan pesan di elemen #app-message (ada di setiap halaman setelah login).
+  function showAppMessage(teks) {
+    var el = document.getElementById('app-message');
+    if (!el) return;
+    el.textContent = teks;
+    el.hidden = false;
+    clearTimeout(timerPesan);
+    timerPesan = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+
+  /* ---------- Header ---------- */
+
+  function updateBadge() {
+    var badge = document.getElementById('cart-badge');
+    if (!badge) return;
+    var jumlah = cartCount();
+    badge.textContent = String(jumlah);
+    badge.hidden = jumlah === 0;
+  }
+
+  function initHeader() {
+    var sesi = getSession();
+    var nama = document.getElementById('user-name');
+    if (nama && sesi) nama.textContent = sesi.username;
+
+    updateBadge();
+    onCartChange(updateBadge);
+
+    var tombolKeluar = document.getElementById('logout-button');
+    if (tombolKeluar) {
+      tombolKeluar.addEventListener('click', function () {
+        clearSession();
+        location.href = 'index.html?alasan=keluar';
+      });
+    }
+
+    var tombolReset = document.getElementById('reset-button');
+    if (tombolReset) {
+      tombolReset.addEventListener('click', function () {
+        clearCart();
+        showAppMessage('Aplikasi sudah direset. Keranjang kembali kosong.');
+      });
+    }
+  }
+
+  window.Toko = {
+    data: DATA,
+    JUMLAH_MAKS: JUMLAH_MAKS,
+    formatRupiah: formatRupiah,
+    findAccount: cariAkun,
+    findProduct: cariProduk,
+    getSession: getSession,
+    setSession: setSession,
+    clearSession: clearSession,
+    requireLogin: requireLogin,
+    getCart: getCart,
+    isInCart: isInCart,
+    addToCart: addToCart,
+    removeFromCart: removeFromCart,
+    setQty: setQty,
+    clearCart: clearCart,
+    cartCount: cartCount,
+    cartTotal: cartTotal,
+    onCartChange: onCartChange,
+    showAppMessage: showAppMessage,
+    initHeader: initHeader
+  };
+})();
